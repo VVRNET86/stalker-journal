@@ -1,0 +1,8 @@
+[package]
+name="s2-watcher"
+version="0.1.0"
+edition="2024"
+[dependencies]
+notify="8"
+tempfile="3"
+s2-save={path="../s2-save"}
