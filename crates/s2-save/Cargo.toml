@@ -1,0 +1,11 @@
+[package]
+name = "s2-save"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+[dev-dependencies]
+gvas = "0.11"
+proptest = "1"
