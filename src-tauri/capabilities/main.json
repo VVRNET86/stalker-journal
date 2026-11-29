@@ -1,1 +1,6 @@
-{"identifier":"main","description":"Local journal updates for the main window","windows":["main"],"permissions":["core:event:allow-listen","core:event:allow-unlisten"]}
+{
+  "identifier": "main",
+  "description": "Local journal updates for the main window",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

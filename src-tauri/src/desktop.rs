@@ -244,7 +244,26 @@ fn scan(
                         .map_err(msg)?;
                     json!({"kind":"simulation"})
                 } else {
-                    inspect(&b).unwrap_or_else(|e| json!({"kind":"partial","error":e}))
+                    let digest = format!("{:x}", Sha256::digest(&b));
+                    let cached = state
+                        .db
+                        .lock()
+                        .map_err(msg)?
+                        .inspection(&digest)
+                        .map_err(msg)?;
+                    if let Some(value) = cached.and_then(|v| serde_json::from_str(&v).ok()) {
+                        value
+                    } else {
+                        let report =
+                            inspect(&b).unwrap_or_else(|e| json!({"kind":"partial","error":e}));
+                        state
+                            .db
+                            .lock()
+                            .map_err(msg)?
+                            .remember_inspection(&digest, &report.to_string())
+                            .map_err(msg)?;
+                        report
+                    }
                 };
                 (v, true)
             }

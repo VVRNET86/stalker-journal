@@ -144,3 +144,28 @@ mod tests {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod notification_tests {
+    #[test]
+    fn detects_arriving_snapshot() -> Result<(), Box<dyn std::error::Error>> {
+        let dir = tempfile::tempdir()?;
+        let (tx, rx) = std::sync::mpsc::sync_channel(1);
+        let _watch = super::watch(dir.path(), move || {
+            let _ = tx.try_send(());
+        })?;
+        let file = dir.path().join("arrival.sav");
+        let data = include_bytes!("../../../data/simulation/5.gvas");
+        std::fs::write(&file, data)?;
+        rx.recv_timeout(std::time::Duration::from_secs(5))?;
+        let (_, copy) = super::copy_stable(dir.path(), &file)?;
+        assert_eq!(
+            s2_save::parse(&copy)?
+                .snapshot
+                .ok_or("missing snapshot")?
+                .slot,
+            "quick"
+        );
+        Ok(())
+    }
+}

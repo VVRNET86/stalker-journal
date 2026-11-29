@@ -3076,6 +3076,7 @@ dependencies = [
  "s2-save",
  "serde",
  "serde_json",
+ "tempfile",
 ]
 
 [[package]]

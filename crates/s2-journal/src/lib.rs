@@ -29,8 +29,26 @@ impl Journal {
 CREATE TABLE IF NOT EXISTS saves(id INTEGER PRIMARY KEY,run TEXT NOT NULL, file TEXT NOT NULL,stamp INTEGER NOT NULL,digest TEXT NOT NULL, UNIQUE(run,file,stamp,digest));
 CREATE TABLE IF NOT EXISTS items(save INTEGER REFERENCES saves(id),artifact TEXT,context TEXT,PRIMARY KEY(save,artifact,context));
 CREATE INDEX IF NOT EXISTS chronological ON saves(run,stamp,file,digest);
+CREATE TABLE IF NOT EXISTS inspections(digest TEXT PRIMARY KEY,adapter INTEGER NOT NULL,report TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);")?;
         Ok(Self(c))
+    }
+    pub fn remember_inspection(&self, digest: &str, report: &str) -> Result<()> {
+        self.0.execute(
+            "INSERT OR REPLACE INTO inspections VALUES(?,1,?)",
+            (digest, report),
+        )?;
+        Ok(())
+    }
+    pub fn inspection(&self, digest: &str) -> Result<Option<String>> {
+        use rusqlite::OptionalExtension;
+        self.0
+            .query_row(
+                "SELECT report FROM inspections WHERE digest=? AND adapter=1",
+                [digest],
+                |r| r.get(0),
+            )
+            .optional()
     }
     pub fn set(&self, k: &str, v: &str) -> Result<()> {
         self.0
@@ -126,6 +144,24 @@ mod tests {
                 .iter()
                 .any(|f| f.id == "sim-01" && f.first == 10 && f.current.is_none())
         );
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod backup_tests {
+    use super::*;
+    #[test]
+    fn backup_retains_source_and_cached_inspection() -> Result<(), Box<dyn std::error::Error>> {
+        let dir = tempfile::tempdir()?;
+        let db = Journal::open(&dir.path().join("original.sqlite"))?;
+        db.set("folder", "example")?;
+        db.remember_inspection("test-digest", "{}")?;
+        let backup = dir.path().join("backup.sqlite");
+        db.backup(&backup)?;
+        let reopened = Journal::open(&backup)?;
+        assert_eq!(reopened.get("folder")?.as_deref(), Some("example"));
+        assert_eq!(reopened.inspection("test-digest")?.as_deref(), Some("{}"));
         Ok(())
     }
 }
