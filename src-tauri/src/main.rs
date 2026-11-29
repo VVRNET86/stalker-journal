@@ -4,10 +4,15 @@ mod assets;
 #[cfg(windows)]
 mod desktop;
 #[cfg(windows)]
+mod startup;
+#[cfg(windows)]
 mod update;
 #[cfg(windows)]
 fn main() {
-    desktop::run()
+    startup::install_panic_hook();
+    if let Err(error) = desktop::run() {
+        startup::terminate(error);
+    }
 }
 #[cfg(not(windows))]
 fn main() {

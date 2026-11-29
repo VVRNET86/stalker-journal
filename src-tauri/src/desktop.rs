@@ -1,3 +1,4 @@
+use crate::startup;
 use s2_journal::{Journal, View};
 use serde::Serialize;
 use serde_json::{Value, json};
@@ -336,61 +337,105 @@ fn monitor(app: AppHandle, rx: mpsc::Receiver<()>) {
         }
     }
 }
-pub fn run() {
-    tauri::Builder::default()
-        .plugin(tauri_plugin_updater::Builder::new().build())
-        .setup(|app| {
-            let local = app.path().app_local_data_dir()?;
-            fs::create_dir_all(&local)?;
-            app.manage(crate::assets::init(&local));
-            let dir = app.path().app_data_dir()?;
-            let sim = dir.join("simulation");
-            fs::create_dir_all(&sim)?;
-            for i in 0..4 {
-                sample(&sim, i)?
-            }
-            let db = Journal::open(&dir.join("journal.sqlite"))?;
-            let chosen = db.get("folder")?;
-            let picked = match chosen {
-                Some(p) if !p.is_empty() => Some(PathBuf::from(p)),
-                Some(_) => None,
-                None => autos().into_iter().next(),
-            };
-            let folder = match picked {
-                Some(p) if p.exists() => safe_folder(&dir, &p).map_err(io::Error::other)?,
-                Some(p) => p,
-                None => sim.clone(),
-            };
-            let (wake, rx) = mpsc::sync_channel(1);
-            app.manage(Shared {
-                dir,
-                db: Mutex::new(db),
-                source: Mutex::new(Source {
-                    demo: folder == sim,
-                    folder,
-                    reports: BTreeMap::new(),
-                    status: "scanning".into(),
-                }),
-                wake,
-            });
-            let handle = app.handle().clone();
-            thread::spawn(move || monitor(handle, rx));
-            Ok(())
-        })
-        .invoke_handler(tauri::generate_handler![
-            screen,
-            candidates,
-            select_source,
-            simulate,
-            export_journal,
-            crate::assets::asset_status,
-            crate::assets::discover_assets,
-            crate::assets::select_install,
-            crate::assets::scan_icons,
-            crate::assets::save_asset_report,
-            crate::update::check_update,
-            crate::update::install_update
-        ])
-        .run(tauri::generate_context!())
-        .expect("desktop runtime failed");
+fn setup(app: &mut tauri::App) -> startup::Result<()> {
+    let local = startup::step("Путь к локальным данным", app.path().app_local_data_dir())?;
+    startup::step(
+        "Создание папки локальных данных",
+        fs::create_dir_all(&local),
+    )?;
+    app.manage(crate::assets::init(&local));
+    let dir = startup::step("Путь к данным журнала", app.path().app_data_dir())?;
+    let sim = dir.join("simulation");
+    startup::step("Создание папки деморежима", fs::create_dir_all(&sim))?;
+    for i in 0..4 {
+        startup::step("Подготовка демосохранений", sample(&sim, i))?;
+    }
+    let db = startup::step(
+        "Открытие базы журнала",
+        Journal::open(&dir.join("journal.sqlite")),
+    )?;
+    let chosen = startup::step("Чтение настроек журнала", db.get("folder"))?;
+    let picked = match chosen {
+        Some(p) if !p.is_empty() => Some(PathBuf::from(p)),
+        Some(_) => None,
+        None => autos().into_iter().next(),
+    };
+    let folder = match picked {
+        Some(p) if p.exists() => startup::step(
+            "Проверка папки сохранений",
+            safe_folder(&dir, &p).map_err(io::Error::other),
+        )?,
+        Some(p) => p,
+        None => sim.clone(),
+    };
+    let (wake, rx) = mpsc::sync_channel(1);
+    app.manage(Shared {
+        dir,
+        db: Mutex::new(db),
+        source: Mutex::new(Source {
+            demo: folder == sim,
+            folder,
+            reports: BTreeMap::new(),
+            status: "scanning".into(),
+        }),
+        wake,
+    });
+    let window =
+        app.config().app.windows.first().ok_or_else(|| {
+            startup::Error::new("Главное окно", "В конфигурации нет главного окна")
+        })?;
+    let builder = startup::step(
+        "Настройка главного окна",
+        tauri::WebviewWindowBuilder::from_config(app.handle(), window),
+    )?;
+    startup::step("Запуск главного окна и WebView2", builder.build())?;
+    let handle = app.handle().clone();
+    startup::step(
+        "Запуск наблюдения за сохранениями",
+        thread::Builder::new()
+            .name("save-monitor".into())
+            .spawn(move || monitor(handle, rx)),
+    )?;
+    Ok(())
+}
+
+pub fn run() -> startup::Result<()> {
+    startup::step(
+        "Проверка Microsoft Edge WebView2 Runtime",
+        tauri::webview_version(),
+    )
+    .map_err(|e| e.with_hint("Проверьте, установлен ли Microsoft Edge WebView2 Runtime x64."))?;
+    let context = tauri::generate_context!();
+    let mut builder = tauri::Builder::default();
+    if context.config().plugins.0.contains_key("updater") {
+        builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
+    }
+    let app = startup::step(
+        "Инициализация Tauri и модулей",
+        builder
+            .setup(|app| {
+                if let Err(error) = setup(app) {
+                    startup::terminate(error);
+                }
+                startup::ready();
+                Ok(())
+            })
+            .invoke_handler(tauri::generate_handler![
+                screen,
+                candidates,
+                select_source,
+                simulate,
+                export_journal,
+                crate::assets::asset_status,
+                crate::assets::discover_assets,
+                crate::assets::select_install,
+                crate::assets::scan_icons,
+                crate::assets::save_asset_report,
+                crate::update::check_update,
+                crate::update::install_update
+            ])
+            .build(context),
+    )?;
+    app.run(|_, _| {});
+    Ok(())
 }

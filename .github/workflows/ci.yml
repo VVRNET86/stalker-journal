@@ -17,3 +17,44 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace --locked
+      - name: Smoke-test Windows startup without an updater key
+        shell: pwsh
+        run: |
+          cargo build --locked -p stalker-journal --features tauri/custom-protocol
+          if ($LASTEXITCODE -ne 0) { throw 'Desktop build failed' }
+          $app = Start-Process target/debug/stalker-journal.exe -PassThru
+          try {
+            for ($attempt = 0; $attempt -lt 45; $attempt++) {
+              $app.Refresh()
+              if ($app.HasExited) { throw "Application exited during startup with code $($app.ExitCode)" }
+              if ($app.MainWindowTitle -like '*ошибка запуска*') {
+                throw 'The application displayed the startup error dialog'
+              }
+              if ($app.MainWindowTitle -eq 'Stalker Journal') { break }
+              Start-Sleep -Seconds 1
+            }
+            if ($app.MainWindowTitle -ne 'Stalker Journal') { throw 'The main window did not open' }
+          } finally {
+            if (!$app.HasExited) { Stop-Process -Id $app.Id -Force }
+          }
+          $simulation = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'org.stalkerjournal.pda/simulation'
+          $original = "$simulation.$([guid]::NewGuid()).smoke"
+          Move-Item -LiteralPath $simulation -Destination $original -ErrorAction Stop
+          try {
+            New-Item -Path $simulation -ItemType File -ErrorAction Stop | Out-Null
+            $failedApp = Start-Process target/debug/stalker-journal.exe -PassThru
+            try {
+              for ($attempt = 0; $attempt -lt 30; $attempt++) {
+                $failedApp.Refresh()
+                if ($failedApp.HasExited) { throw 'Application exited before displaying an error' }
+                if ($failedApp.MainWindowTitle -like '*ошибка запуска*') { break }
+                Start-Sleep -Seconds 1
+              }
+              if ($failedApp.MainWindowTitle -notlike '*ошибка запуска*') { throw 'Native startup error dialog did not appear' }
+            } finally {
+              if (!$failedApp.HasExited) { Stop-Process -Id $failedApp.Id -Force }
+            }
+          } finally {
+            if (Test-Path -LiteralPath $simulation -PathType Leaf) { Remove-Item -LiteralPath $simulation }
+            Move-Item -LiteralPath $original -Destination $simulation -ErrorAction Stop
+          }
