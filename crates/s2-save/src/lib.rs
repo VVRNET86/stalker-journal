@@ -200,3 +200,85 @@ fn parse_simulation_v1(r: &mut Reader<'_>) -> Result<Option<Snapshot>, Error> {
     }
     Ok(Some(data))
 }
+
+#[derive(Serialize, Debug)]
+pub struct PackedReport {
+    pub decoded_size: usize,
+    pub marker: u32,
+    pub sections: Vec<String>,
+    pub identifiers: Vec<String>,
+}
+/// Inspect only the wrapper and length-prefixed identifiers supported by sample 01.
+pub fn inspect_packed(input: &[u8]) -> Result<PackedReport, Error> {
+    let mut r = Reader {
+        data: input,
+        pos: 0,
+    };
+    if input.len() > LIMIT {
+        return Err(r.err(Kind::Limit));
+    }
+    let size = r.u32()? as usize;
+    if r.take(2)? != [0x8c, 6] {
+        return Err(Error {
+            offset: 4,
+            kind: Kind::Magic,
+        });
+    }
+    if !(4..=LIMIT).contains(&size) {
+        return Err(Error {
+            offset: 0,
+            kind: Kind::Limit,
+        });
+    }
+    let mut out = vec![0; size];
+    let written = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        oozextract::Extractor::new().read_from_slice(&input[4..], &mut out)
+    }))
+    .ok()
+    .and_then(Result::ok);
+    if written != Some(size) {
+        return Err(Error {
+            offset: 4,
+            kind: Kind::Payload,
+        });
+    }
+    let mut data = Reader { data: &out, pos: 0 };
+    let marker = data.u32()?;
+    let mut report = PackedReport {
+        decoded_size: size,
+        marker,
+        sections: Vec::new(),
+        identifiers: Vec::new(),
+    };
+    if marker != 190 {
+        return Ok(report);
+    }
+    let mut ids = std::collections::BTreeSet::new();
+    for (at, byte) in out.iter().enumerate().skip(2) {
+        if !matches!(byte, b's' | b'A' | b'C' | b'E' | b'F' | b'G') {
+            continue;
+        }
+        let len = u16::from_le_bytes([out[at - 2], out[at - 1]]) as usize;
+        if !(8..=160).contains(&len) {
+            continue;
+        }
+        let Some(name) = out.get(at..at + len) else {
+            continue;
+        };
+        let section = name.strip_prefix(b"struct F");
+        let artifact = name.get(1..).and_then(|n| n.strip_prefix(b"Artifact"));
+        if let Some(tail) = section.or(artifact)
+            && !tail.is_empty()
+            && tail.iter().all(|c| c.is_ascii_alphanumeric() || *c == b'_')
+        {
+            let value = String::from_utf8_lossy(name).into_owned();
+            if section.is_some() && report.sections.len() < 256 {
+                report.sections.push(value)
+            } else if artifact.is_some() && ids.len() < 4096 {
+                ids.insert(value);
+            }
+        }
+    }
+    report.identifiers = ids.into_iter().collect();
+    Ok(report)
+}

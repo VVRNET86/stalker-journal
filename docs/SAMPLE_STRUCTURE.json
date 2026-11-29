@@ -1,0 +1,159 @@
+{
+  "sample": "sample-01",
+  "source_count": 1,
+  "packed_size": 7297884,
+  "header_hex": "ee329e018c06",
+  "codec": "Kraken",
+  "decoded_size": 27144942,
+  "gvas_occurrences": 0,
+  "sections": [
+    {
+      "name": "struct FUnitModel",
+      "offset": 49,
+      "following_u32": 3644
+    },
+    {
+      "name": "struct FModelAnomaly",
+      "offset": 7171855,
+      "following_u32": 7305
+    },
+    {
+      "name": "struct FModelAnomalySpawner",
+      "offset": 7860275,
+      "following_u32": 1500
+    },
+    {
+      "name": "struct FModelArtifactSpawner",
+      "offset": 7915628,
+      "following_u32": 82
+    },
+    {
+      "name": "struct FModelMarker",
+      "offset": 7919540,
+      "following_u32": 1415
+    },
+    {
+      "name": "struct FModelSquad",
+      "offset": 7971692,
+      "following_u32": 2990
+    },
+    {
+      "name": "struct FModelItem",
+      "offset": 8369847,
+      "following_u32": 32368
+    },
+    {
+      "name": "struct FModelItemContainer",
+      "offset": 12121951,
+      "following_u32": 15320
+    },
+    {
+      "name": "struct FModelGrenade",
+      "offset": 14000647,
+      "following_u32": 0
+    },
+    {
+      "name": "struct FModelLair",
+      "offset": 14000673,
+      "following_u32": 447
+    },
+    {
+      "name": "struct FModelContextualAction",
+      "offset": 14038666,
+      "following_u32": 26365
+    },
+    {
+      "name": "struct FModelZone",
+      "offset": 15594186,
+      "following_u32": 4505
+    },
+    {
+      "name": "struct FDestructibleObjectModel",
+      "offset": 16420953,
+      "following_u32": 46405
+    },
+    {
+      "name": "struct FModelPatrol",
+      "offset": 19823443,
+      "following_u32": 116
+    },
+    {
+      "name": "struct FSearchpointModel",
+      "offset": 19856088,
+      "following_u32": 0
+    },
+    {
+      "name": "struct FDoorModel",
+      "offset": 19856118,
+      "following_u32": 935
+    },
+    {
+      "name": "struct FInteractableObjectModel",
+      "offset": 19918786,
+      "following_u32": 17826
+    },
+    {
+      "name": "struct FModelBed",
+      "offset": 21255294,
+      "following_u32": 22
+    },
+    {
+      "name": "struct FALifeScenarioModel",
+      "offset": 21256086,
+      "following_u32": 416
+    },
+    {
+      "name": "struct FWanderingLightsModel",
+      "offset": 21258233,
+      "following_u32": 1
+    },
+    {
+      "name": "struct FModelVortexArchAnomaly",
+      "offset": 21259013,
+      "following_u32": 1
+    },
+    {
+      "name": "struct FVolumeForEffectsModel",
+      "offset": 21259094,
+      "following_u32": 435
+    },
+    {
+      "name": "struct FModelMistArchianomaly",
+      "offset": 21273197,
+      "following_u32": 1
+    },
+    {
+      "name": "struct FModelPoppyFieldArchanomaly",
+      "offset": 21273263,
+      "following_u32": 1
+    },
+    {
+      "name": "struct FModelFireBreathArchAnomaly",
+      "offset": 21273358,
+      "following_u32": 1
+    },
+    {
+      "name": "struct FModelBulbArchAnomaly",
+      "offset": 21273435,
+      "following_u32": 1
+    },
+    {
+      "name": "struct FModelCNPPArchAnomaly",
+      "offset": 21273487,
+      "following_u32": 6
+    },
+    {
+      "name": "struct FModelArtifactKlondikeController",
+      "offset": 21273767,
+      "following_u32": 1
+    },
+    {
+      "name": "struct FModelQuicksilverAnomaly",
+      "offset": 21275717,
+      "following_u32": 2
+    }
+  ],
+  "artifact_id_count": 63,
+  "verified_player_items": null,
+  "verified_achievements": null
+}

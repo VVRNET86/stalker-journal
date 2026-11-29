@@ -30,4 +30,4 @@ for index, (run, slot, inventory) in enumerate([
 
 names = [("Янтарь","Amber","thermal"),("Линза","Lens","gravity"),("Нить","Filament","electric"),("Спираль","Helix","chemical"),("Искра","Spark","electric"),("Кварц","Quartz","thermal")]
 catalog = [dict(id=f"sim-{i:02}",ru=ru,en=en,category=cat,rank=(i-1)%3+1,hint=None,source="scripts/generate_demo.py") for i,(ru,en,cat) in enumerate(names,1)]
-(ROOT/"data/artifacts.json").write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n")
+(ROOT/"data/simulation/catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n")

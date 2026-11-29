@@ -3,7 +3,7 @@ use s2_save::Snapshot;
 use serde::Serialize;
 use std::path::Path;
 
-pub const CATALOG: &str = include_str!("../../../data/artifacts.json");
+pub const CATALOG: &str = include_str!("../../../data/simulation/catalog.json");
 pub struct Journal(Connection);
 #[derive(Serialize)]
 pub struct View {

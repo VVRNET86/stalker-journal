@@ -1,56 +1,506 @@
 [
   {
-    "id": "sim-01",
-    "ru": "Янтарь",
-    "en": "Amber",
-    "category": "thermal",
-    "rank": 1,
+    "id": "AArtifactCNPPShard",
+    "name": null,
+    "category": null,
+    "rank": null,
     "hint": null,
-    "source": "scripts/generate_demo.py"
+    "source": "sample-01 decoded byte 25505048"
   },
   {
-    "id": "sim-02",
-    "ru": "Линза",
-    "en": "Lens",
-    "category": "gravity",
-    "rank": 2,
+    "id": "AArtifactCNPPShard_Fake",
+    "name": null,
+    "category": null,
+    "rank": null,
     "hint": null,
-    "source": "scripts/generate_demo.py"
+    "source": "sample-01 decoded byte 25505068"
   },
   {
-    "id": "sim-03",
-    "ru": "Нить",
-    "en": "Filament",
-    "category": "electric",
-    "rank": 3,
+    "id": "AArtifactCNPP_SmallShard_2",
+    "name": null,
+    "category": null,
+    "rank": null,
     "hint": null,
-    "source": "scripts/generate_demo.py"
+    "source": "sample-01 decoded byte 25506956"
   },
   {
-    "id": "sim-04",
-    "ru": "Спираль",
-    "en": "Helix",
-    "category": "chemical",
-    "rank": 1,
+    "id": "AArtifactCNPP_SmallShard_4",
+    "name": null,
+    "category": null,
+    "rank": null,
     "hint": null,
-    "source": "scripts/generate_demo.py"
+    "source": "sample-01 decoded byte 25507012"
   },
   {
-    "id": "sim-05",
-    "ru": "Искра",
-    "en": "Spark",
-    "category": "electric",
-    "rank": 2,
+    "id": "AArtifactCNPP_SmallShard_5",
+    "name": null,
+    "category": null,
+    "rank": null,
     "hint": null,
-    "source": "scripts/generate_demo.py"
+    "source": "sample-01 decoded byte 25507040"
   },
   {
-    "id": "sim-06",
-    "ru": "Кварц",
-    "en": "Quartz",
-    "category": "thermal",
-    "rank": 3,
+    "id": "AArtifactCNPP_SmallShard_6",
+    "name": null,
+    "category": null,
+    "rank": null,
     "hint": null,
-    "source": "scripts/generate_demo.py"
+    "source": "sample-01 decoded byte 27143164"
+  },
+  {
+    "id": "AArtifactWeirdBall",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 27143122"
+  },
+  {
+    "id": "AArtifactWeirdBolt",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 27143232"
+  },
+  {
+    "id": "AArtifactWeirdFlower",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 27143142"
+  },
+  {
+    "id": "AArtifactWeirdKettle",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 27143252"
+  },
+  {
+    "id": "AArtifactWeirdNut",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 27143192"
+  },
+  {
+    "id": "AArtifactWeirdWater",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 27143211"
+  },
+  {
+    "id": "CArtifactBun",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25521738"
+  },
+  {
+    "id": "CArtifactBung",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25523908"
+  },
+  {
+    "id": "CArtifactChunkMeat",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25519019"
+  },
+  {
+    "id": "CArtifactCottonWool",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25518913"
+  },
+  {
+    "id": "CArtifactEchinus",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25515919"
+  },
+  {
+    "id": "CArtifactKryptonite",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25519180"
+  },
+  {
+    "id": "CArtifactMica",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25519635"
+  },
+  {
+    "id": "CArtifactRosin",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25512534"
+  },
+  {
+    "id": "CArtifactSlime",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25512396"
+  },
+  {
+    "id": "CArtifactSlug",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25517968"
+  },
+  {
+    "id": "CArtifactThorn",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25519802"
+  },
+  {
+    "id": "EArtifactBattery",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25517828"
+  },
+  {
+    "id": "EArtifactChocolate",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25519571"
+  },
+  {
+    "id": "EArtifactCloud",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25519201"
+  },
+  {
+    "id": "EArtifactDope",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25504488"
+  },
+  {
+    "id": "EArtifactDummy",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25504679"
+  },
+  {
+    "id": "EArtifactFlash",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25522359"
+  },
+  {
+    "id": "EArtifactJellyFish",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25504925"
+  },
+  {
+    "id": "EArtifactMoonlight",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25520269"
+  },
+  {
+    "id": "EArtifactSnowflake",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25504503"
+  },
+  {
+    "id": "EArtifactSparkler",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25522719"
+  },
+  {
+    "id": "EArtifactThunderHedgehog",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25522759"
+  },
+  {
+    "id": "EArtifactTow",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25508838"
+  },
+  {
+    "id": "EArtifactWorm",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25520042"
+  },
+  {
+    "id": "FArtifactBakedBolts",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25519897"
+  },
+  {
+    "id": "FArtifactBurntHunk",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25504446"
+  },
+  {
+    "id": "FArtifactCandle",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25518052"
+  },
+  {
+    "id": "FArtifactCore",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25520767"
+  },
+  {
+    "id": "FArtifactCrystal",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25523325"
+  },
+  {
+    "id": "FArtifactDeadSponge",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25507147"
+  },
+  {
+    "id": "FArtifactDrops",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25520026"
+  },
+  {
+    "id": "FArtifactEye",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25517846"
+  },
+  {
+    "id": "FArtifactFireBall",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25507457"
+  },
+  {
+    "id": "FArtifactFireworks",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25493187"
+  },
+  {
+    "id": "FArtifactHellishHedgehog",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25516775"
+  },
+  {
+    "id": "FArtifactMomsBeads",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25525284"
+  },
+  {
+    "id": "FArtifactPlasma",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25522682"
+  },
+  {
+    "id": "FArtifactRingOmnipotence",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25517983"
+  },
+  {
+    "id": "FArtifactSteak",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25518123"
+  },
+  {
+    "id": "GArtifactBloodStone",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25521752"
+  },
+  {
+    "id": "GArtifactCompass",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25518098"
+  },
+  {
+    "id": "GArtifactGraphiteBlock",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25513566"
+  },
+  {
+    "id": "GArtifactGravy",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25516867"
+  },
+  {
+    "id": "GArtifactHedgehog",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25515756"
+  },
+  {
+    "id": "GArtifactLandSlug",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25507576"
+  },
+  {
+    "id": "GArtifactPlane",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25504544"
+  },
+  {
+    "id": "GArtifactSponge",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25507629"
+  },
+  {
+    "id": "GArtifactSpring",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25523124"
+  },
+  {
+    "id": "GArtifactStoneDrop",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25505431"
+  },
+  {
+    "id": "GArtifactTrunk",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25507385"
+  },
+  {
+    "id": "GArtifactWrenched",
+    "name": null,
+    "category": null,
+    "rank": null,
+    "hint": null,
+    "source": "sample-01 decoded byte 25515841"
   }
 ]
