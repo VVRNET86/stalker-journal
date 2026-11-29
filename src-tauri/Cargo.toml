@@ -1,0 +1,18 @@
+[package]
+publish = false
+name="stalker-journal"
+version="0.1.0"
+edition="2024"
+[build-dependencies]
+tauri-build= {version="2",features= [] }
+[target.'cfg(windows)'.dependencies]
+tauri= {version="2",features= [] }
+rfd= {version="0.15",default-features=false}
+s2-save= {path="../crates/s2-save"}
+s2-journal= {path="../crates/s2-journal"}
+s2-watcher= {path="../crates/s2-watcher"}
+serde.workspace=true
+serde_json.workspace=true
+sha2="0.10"
+csv="1"
+tempfile="3"

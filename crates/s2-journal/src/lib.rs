@@ -103,7 +103,8 @@ FROM history WHERE seq=1 ORDER BY stamp DESC,file,artifact")?;
         })
     }
     pub fn backup(&self, path: &Path) -> Result<()> {
-        self.0.backup("main", path, None)
+        self.0
+            .backup("main", path, None::<fn(rusqlite::backup::Progress)>)
     }
 }
 #[cfg(test)]
