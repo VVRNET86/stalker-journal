@@ -25,7 +25,7 @@ jobs:
           $endpoint = "https://github.com/$env:GITHUB_REPOSITORY/releases/latest/download/latest.json"
           @{
             bundle = @{ createUpdaterArtifacts = $true }
-            plugins = @{ updater = @{ pubkey = $env:UPDATER_PUBKEY; endpoints = @($endpoint) } }
+            plugins = @{ updater = @{ pubkey = $env:UPDATER_PUBKEY; endpoints = @($endpoint); requireSignedVersion = $true } }
           } | ConvertTo-Json -Depth 5 | Set-Content updater-ci.json
       - name: Build and sign updater artifacts
         shell: pwsh
@@ -59,6 +59,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
         run: |
           $installers = @(Get-ChildItem target/release/bundle/nsis -Filter '*-setup.exe')
           if ($installers.Count -ne 1) { throw 'Expected exactly one NSIS installer' }
@@ -70,6 +71,8 @@ jobs:
           python scripts/asset_hygiene.py --dist dist --installer $installer.FullName
           if ($LASTEXITCODE -ne 0) { throw 'Asset hygiene check failed' }
           $sigFile = "$($installer.FullName).sig"
+          node scripts/verify_update.mjs $installer.FullName $sigFile ($env:RELEASE_TAG.TrimStart('v'))
+          if ($LASTEXITCODE -ne 0) { throw 'Updater signature verification failed' }
           $sig = (Get-Content $sigFile -Raw).Trim()
           if (!$sig) { throw 'Updater signature is empty' }
           $assetName = "Stalker-Journal-$($env:RELEASE_TAG)-x64-setup.exe"
