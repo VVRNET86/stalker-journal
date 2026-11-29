@@ -3,6 +3,7 @@ use crate::{
     binary::{Reader, le},
 };
 type Decode = fn(&[u8], &mut [u8], usize);
+const BULK_FORCE_INLINE: u64 = 1 << 6;
 enum Format {
     Bc(usize, Decode),
     Bgra,
@@ -202,14 +203,18 @@ fn zen(data: &[u8], bulk: impl FnOnce() -> Result<Vec<u8>>) -> Result<Vec<u8>> {
             if le(&data[map + 16..map + 24]) != want as u64 {
                 return Err(Error::new("zen_bulk_mip", map));
             }
-            storage = bulk()?;
-            storage
-                .get(
-                    offset
-                        ..offset
-                            .checked_add(want)
-                            .ok_or(Error::new("zen_bulk_range", map))?,
-                )
+            let end = offset
+                .checked_add(want)
+                .ok_or(Error::new("zen_bulk_range", map))?;
+            let flags = le(&data[map + 24..map + 28]);
+            let source = if flags & BULK_FORCE_INLINE != 0 {
+                p
+            } else {
+                storage = bulk()?;
+                &storage
+            };
+            source
+                .get(offset..end)
                 .ok_or(Error::new("zen_bulk_range", map))?
         };
         return png(w, h, &format.pixels(pixels, w, h));

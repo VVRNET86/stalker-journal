@@ -54,7 +54,7 @@ impl<'a> Toc<'a> {
             || block_size > CONTENT_LIMIT as u64
             || method_count > 32
             || method_len > 64
-            || flags & 8 == 0
+            || (dirs != 0 && flags & 8 == 0)
         {
             return Err(Error::new("utoc_layout", 16));
         }
@@ -93,6 +93,9 @@ impl<'a> Toc<'a> {
             .collect()
     }
     pub fn index(&self, wanted: &BTreeSet<String>) -> Result<BTreeMap<String, usize>> {
+        if self.dirs.is_empty() {
+            return Ok(BTreeMap::new());
+        }
         self.directory(wanted).map_err(|mut e| {
             e.offset += self.dirs_at;
             e

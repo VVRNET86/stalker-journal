@@ -181,6 +181,18 @@ fn validates_paths_and_truncated_indices() {
 }
 
 #[test]
+fn iostore_without_directory_index_has_no_named_chunks()
+-> std::result::Result<(), Box<dyn std::error::Error>> {
+    let mut bytes = utoc(&dds(), 0, false);
+    let index_len = u32::from_le_bytes(bytes[48..52].try_into()?) as usize;
+    bytes[48..52].fill(0);
+    bytes.truncate(bytes.len() - index_len);
+    let toc = io_store::Toc::read(&bytes)?;
+    assert!(toc.index(&BTreeSet::from([NAME.to_owned()]))?.is_empty());
+    Ok(())
+}
+
+#[test]
 fn cooked_zen_inline_and_bounded_zlib() -> std::result::Result<(), Box<dyn std::error::Error>> {
     let mut export = vec![];
     for field in [4, 4, 0] {
@@ -207,6 +219,22 @@ fn cooked_zen_inline_and_bounded_zlib() -> std::result::Result<(), Box<dyn std::
     assert_eq!(
         img,
         texture::convert(&dds(), || Err(Error::new("unexpected_bulk", 0)))?
+    );
+    let mut mapped = bytes[..80].to_vec();
+    mapped.extend(32u64.to_le_bytes());
+    let pixel_offset = export.len() - 8;
+    mapped.extend((pixel_offset as u64).to_le_bytes());
+    mapped.extend(u64::MAX.to_le_bytes());
+    mapped.extend(8u64.to_le_bytes());
+    mapped.extend(0x48u64.to_le_bytes());
+    mapped.extend_from_slice(&bytes[80..152]);
+    for (at, value) in [(4, 192u32), (24, 120), (28, 120), (32, 120), (36, 192)] {
+        mapped[at..at + 4].copy_from_slice(&value.to_le_bytes());
+    }
+    mapped.extend_from_slice(&export);
+    assert_eq!(
+        texture::convert(&mapped, || Err(Error::new("unexpected_bulk", 0)))?,
+        img
     );
     let mut writer = flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::fast());
     writer.write_all(&export)?;
