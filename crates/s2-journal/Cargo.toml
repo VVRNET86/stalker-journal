@@ -1,0 +1,9 @@
+[package]
+name="s2-journal"
+version="0.1.0"
+edition="2024"
+[dependencies]
+s2-save={path="../s2-save"}
+serde.workspace=true
+serde_json.workspace=true
+rusqlite={version="0.38",features=["bundled","backup"]}
