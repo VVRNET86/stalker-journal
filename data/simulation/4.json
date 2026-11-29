@@ -1,0 +1,10 @@
+{
+  "playthrough": "Beta",
+  "slot": "manual",
+  "items": [
+    {
+      "id": "sim-04",
+      "context": "inventory"
+    }
+  ]
+}

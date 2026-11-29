@@ -1,0 +1,56 @@
+[
+  {
+    "id": "sim-01",
+    "ru": "Янтарь",
+    "en": "Amber",
+    "category": "thermal",
+    "rank": 1,
+    "hint": null,
+    "source": "scripts/generate_demo.py"
+  },
+  {
+    "id": "sim-02",
+    "ru": "Линза",
+    "en": "Lens",
+    "category": "gravity",
+    "rank": 2,
+    "hint": null,
+    "source": "scripts/generate_demo.py"
+  },
+  {
+    "id": "sim-03",
+    "ru": "Нить",
+    "en": "Filament",
+    "category": "electric",
+    "rank": 3,
+    "hint": null,
+    "source": "scripts/generate_demo.py"
+  },
+  {
+    "id": "sim-04",
+    "ru": "Спираль",
+    "en": "Helix",
+    "category": "chemical",
+    "rank": 1,
+    "hint": null,
+    "source": "scripts/generate_demo.py"
+  },
+  {
+    "id": "sim-05",
+    "ru": "Искра",
+    "en": "Spark",
+    "category": "electric",
+    "rank": 2,
+    "hint": null,
+    "source": "scripts/generate_demo.py"
+  },
+  {
+    "id": "sim-06",
+    "ru": "Кварц",
+    "en": "Quartz",
+    "category": "thermal",
+    "rank": 3,
+    "hint": null,
+    "source": "scripts/generate_demo.py"
+  }
+]
