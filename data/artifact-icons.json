@@ -1,0 +1,230 @@
+{
+  "AArtifactWeirdBall": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Weird_Ball",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "AArtifactWeirdBolt": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Weird_Bolt",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "AArtifactWeirdFlower": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Weird_Flower",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "AArtifactWeirdKettle": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Weird_Kettle",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "AArtifactWeirdNut": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Weird_Nut",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "AArtifactWeirdWater": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Weird_Water",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "CArtifactBun": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Kolobok",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "CArtifactBung": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Bung",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "CArtifactChunkMeat": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Meat_Chunk",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "CArtifactCottonWool": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Cotton_Wool",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "CArtifactEchinus": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Echinus",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "CArtifactKryptonite": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Kryptonite",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "CArtifactMica": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Mica",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "CArtifactRosin": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Rosin",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "CArtifactSlime": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Slime",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "CArtifactSlug": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Slug",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "CArtifactThorn": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Thorn",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactBattery": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Battery",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactChocolate": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Chocolate",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactCloud": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Cloud_artifact",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactDope": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Dope",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactDummy": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Dummy_artifact",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactFlash": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Flash",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactJellyFish": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/JellyFish_artifact",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactMoonlight": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Moonlight",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactSnowflake": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Snow_flake",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactSparkler": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Sparkler",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactThunderHedgehog": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Thunder_Hedgehog",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactTow": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Tow",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "EArtifactWorm": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Worm",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactBakedBolts": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Baked_Bolts",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactBurntHunk": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Burnt_Hunk",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactCandle": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Candle",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactCore": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Core",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactCrystal": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Crystal",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactDeadSponge": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Dead_sponge",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactDrops": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Drops",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactEye": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Eye_artifact",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactFireBall": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Fireball",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactFireworks": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Fireworks",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactHellishHedgehog": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Hellish_Hedgehog",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactMomsBeads": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Mommy_Beads",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactPlasma": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Plasma",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactRingOmnipotence": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Ring_Omnipotence",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "FArtifactSteak": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Steak",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "GArtifactBloodStone": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Blood_stone",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "GArtifactCompass": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Compass_artifact",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "GArtifactGraphiteBlock": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Graphite_Block",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "GArtifactGravy": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Gravy",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "GArtifactHedgehog": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Hedgehog",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "GArtifactLandSlug": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Land_Slug",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "GArtifactPlane": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Plane_artifact",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "GArtifactSponge": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Sponge",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "GArtifactSpring": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Spring",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "GArtifactStoneDrop": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Stone_Drop",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "GArtifactTrunk": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Trunk",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  },
+  "GArtifactWrenched": {
+    "path": "/Game/GameLite/FPS_Game/UIRemaster/UITextures/Inventory/Artifacts/Wrenched",
+    "source": "https://gist.github.com/Yututa/d683539c090c8a7ea3b2145fe3624759"
+  }
+}

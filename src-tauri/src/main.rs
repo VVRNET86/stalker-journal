@@ -1,6 +1,10 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 #[cfg(windows)]
+mod assets;
+#[cfg(windows)]
 mod desktop;
+#[cfg(windows)]
+mod update;
 #[cfg(windows)]
 fn main() {
     desktop::run()

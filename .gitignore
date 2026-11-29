@@ -4,3 +4,17 @@
 /src-tauri/gen/
 /tests/fixtures/*.sav
 *.sqlite*
+artifact-cache/
+sample-extractions/
+*.pak
+*.utoc
+*.ucas
+*.uasset
+*.ubulk
+*.uexp
+*.dds
+*.webp
+/updater-ci.json
+*.pfx
+*.p12
+*.key

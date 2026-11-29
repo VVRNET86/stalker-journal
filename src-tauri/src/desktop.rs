@@ -338,7 +338,11 @@ fn monitor(app: AppHandle, rx: mpsc::Receiver<()>) {
 }
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
+            let local = app.path().app_local_data_dir()?;
+            fs::create_dir_all(&local)?;
+            app.manage(crate::assets::init(&local));
             let dir = app.path().app_data_dir()?;
             let sim = dir.join("simulation");
             fs::create_dir_all(&sim)?;
@@ -378,7 +382,14 @@ pub fn run() {
             candidates,
             select_source,
             simulate,
-            export_journal
+            export_journal,
+            crate::assets::asset_status,
+            crate::assets::discover_assets,
+            crate::assets::select_install,
+            crate::assets::scan_icons,
+            crate::assets::save_asset_report,
+            crate::update::check_update,
+            crate::update::install_update
         ])
         .run(tauri::generate_context!())
         .expect("desktop runtime failed");

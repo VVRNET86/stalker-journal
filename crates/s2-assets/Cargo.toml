@@ -1,0 +1,16 @@
+[package]
+name = "s2-assets"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+sha2 = "0.10"
+tempfile = "3"
+oozextract = "0.5.7"
+flate2 = "1"
+png = "0.18"
+bcdec_rs = "0.2.1"

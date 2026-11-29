@@ -1,0 +1,86 @@
+name: Signed Windows release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Prepare updater configuration
+        shell: pwsh
+        env:
+          UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
+        run: |
+          if (!$env:UPDATER_PUBKEY) { throw 'TAURI_UPDATER_PUBLIC_KEY is missing' }
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          "RELEASE_TAG=v$version" >> $env:GITHUB_ENV
+          $endpoint = "https://github.com/$env:GITHUB_REPOSITORY/releases/latest/download/latest.json"
+          @{
+            bundle = @{ createUpdaterArtifacts = $true }
+            plugins = @{ updater = @{ pubkey = $env:UPDATER_PUBKEY; endpoints = @($endpoint) } }
+          } | ConvertTo-Json -Depth 5 | Set-Content updater-ci.json
+      - name: Build and sign updater artifacts
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_SIGNING_PFX }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PFX_PASSWORD }}
+        run: |
+          if (!$env:TAURI_SIGNING_PRIVATE_KEY) { throw 'Missing updater signing key' }
+          if (!$env:WINDOWS_CERTIFICATE) { throw 'Missing Authenticode certificate' }
+          $certPath = Join-Path $env:RUNNER_TEMP 'signer.pfx'
+          try {
+            [IO.File]::WriteAllBytes($certPath,[Convert]::FromBase64String($env:WINDOWS_CERTIFICATE))
+            $password = ConvertTo-SecureString $env:WINDOWS_CERTIFICATE_PASSWORD -AsPlainText -Force
+            $cert = Import-PfxCertificate -FilePath $certPath -CertStoreLocation Cert:\CurrentUser\My -Password $password
+            $config = Get-Content updater-ci.json -Raw | ConvertFrom-Json -AsHashtable
+            $config.bundle.windows = @{
+              certificateThumbprint = $cert.Thumbprint; digestAlgorithm = 'sha256'
+              timestampUrl = 'http://timestamp.digicert.com'; tsp = $true
+            }
+            $config | ConvertTo-Json -Depth 6 | Set-Content updater-ci.json
+            npm run tauri -- build --ci --config updater-ci.json
+            if ($LASTEXITCODE -ne 0) { throw 'Tauri build failed' }
+            "SIGNING_THUMBPRINT=$($cert.Thumbprint)" >> $env:GITHUB_ENV
+          } finally {
+            Remove-Item $certPath -ErrorAction SilentlyContinue
+            if ($cert) { Remove-Item "Cert:\CurrentUser\My\$($cert.Thumbprint)" }
+          }
+      - name: Verify and publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $installers = @(Get-ChildItem target/release/bundle/nsis -Filter '*-setup.exe')
+          if ($installers.Count -ne 1) { throw 'Expected exactly one NSIS installer' }
+          $installer = $installers[0]
+          $signature = Get-AuthenticodeSignature $installer.FullName
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Thumbprint -ne $env:SIGNING_THUMBPRINT) {
+            throw "Unexpected Authenticode signature: $($signature.Status)"
+          }
+          python scripts/asset_hygiene.py --dist dist --installer $installer.FullName
+          if ($LASTEXITCODE -ne 0) { throw 'Asset hygiene check failed' }
+          $sigFile = "$($installer.FullName).sig"
+          $sig = (Get-Content $sigFile -Raw).Trim()
+          if (!$sig) { throw 'Updater signature is empty' }
+          $assetName = "Stalker-Journal-$($env:RELEASE_TAG)-x64-setup.exe"
+          Copy-Item $installer.FullName $assetName
+          Copy-Item $sigFile "$assetName.sig"
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:RELEASE_TAG/$assetName"
+          @{
+            version = $env:RELEASE_TAG.TrimStart('v')
+            notes = 'Stalker Journal'
+            pub_date = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
+            platforms = @{ 'windows-x86_64' = @{ signature = $sig; url = $url } }
+          } | ConvertTo-Json -Depth 5 | Set-Content latest.json -Encoding utf8NoBOM
+          gh release create $env:RELEASE_TAG "$assetName" "$assetName.sig" latest.json --target $env:GITHUB_SHA --title $env:RELEASE_TAG --notes 'Подписанный установщик Windows x64.'
+          if ($LASTEXITCODE -ne 0) { throw 'GitHub release failed' }
